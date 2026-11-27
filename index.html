@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo Interativo do Estatuto da PC-TO + Simulado com 100 questões</title>
+<meta name="description" content="Estatuto da Polícia Civil do Tocantins (Lei 3.461/2019) atualizado: resumo clicável, mini mapas, bizus, 164 questões comentadas e 2 bônus. Material pré-edital.">
+<meta name="robots" content="noindex"><!-- PRÉVIA: apague esta linha no lançamento -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Estatuto da PC-TO mudou. O seu resumo mudou junto?">
+<meta property="og:description" content="Resumo interativo + 164 questões comentadas. Material pré-edital.">
+<meta property="og:image" content="https://luanbbraga-crypto.github.io/resumo-estatuto-pc-to/og-imagem.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2b705'/%3E%3Cpath d='M9 17l5 5 10-12' stroke='%230a0c11' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0c11;--bg2:#10141d;--card:#161b27;--line:#273044;--txt:#f4f6fa;--mut:#a9b3c7;--ouro:#f2b705;--ouro2:#ffd34d;--ok:#37c978;--no:#ff6b6b;--papel:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.w{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:76px 0;scroll-margin-top:12px}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.05rem,5.2vw,3.5rem);font-weight:800}
+h2{font-size:clamp(1.65rem,3.6vw,2.4rem);font-weight:800;margin-bottom:14px}
+h3{font-size:1.12rem;margin-bottom:6px}
+em{font-style:normal;color:var(--ouro2)}
+.olho{color:var(--ouro);font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.sub{color:var(--mut);max-width:680px}
+.centro{text-align:center}.centro .sub{margin-inline:auto}
+.btn{display:inline-block;background:var(--ouro);color:#14100a;font-weight:800;text-decoration:none;text-align:center;border:0;border-radius:12px;padding:17px 28px;font-size:1.04rem;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{background:var(--ouro2);transform:translateY(-2px)}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.sec:hover{border-color:var(--ouro)}
+:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+.mini{font-size:.84rem;color:var(--mut)}
+#aviso{display:none;background:#5a2d00;color:#ffe3b0;text-align:center;font-size:.86rem;padding:8px 14px}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marca{font-weight:800;letter-spacing:.06em;font-size:.86rem;text-transform:uppercase}
+.selo{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.76rem;color:var(--mut);white-space:nowrap}
+/* topo */
+.topo{overflow:hidden;padding:56px 0 64px;background:radial-gradient(900px 460px at 82% 8%,rgba(242,183,5,.13),transparent 70%)}
+.topo .w{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.topo p.sub{margin:20px 0 26px;font-size:1.1rem}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.provas{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;list-style:none;font-size:.9rem;color:var(--mut)}
+.provas li::before{content:"✓ ";color:var(--ouro);font-weight:800}
+.leque{position:relative;height:500px;width:100%;max-width:470px;justify-self:center}
+.leque img{position:absolute;width:62%;border-radius:10px;background:var(--papel);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.leque img:nth-child(1){left:0;top:54px;transform:rotate(-8deg)}
+.leque img:nth-child(2){right:0;top:36px;transform:rotate(8deg)}
+.leque img:nth-child(3){left:19%;top:8px}
+/* situacao */
+.situacao{background:var(--ouro);color:#15110a;padding:18px 0;font-weight:700;text-align:center}
+.situacao small{display:block;font-weight:500;opacity:.8}
+.grade{display:grid;gap:16px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p,.card li{color:var(--mut);font-size:.96rem}
+.ano{display:inline-block;color:var(--ouro);font-weight:800;font-size:.84rem;margin-bottom:8px}
+.frase{margin-top:30px;border-left:4px solid var(--ouro);padding:4px 0 4px 18px;font-size:1.12rem;font-weight:600;max-width:720px}
+/* quiz */
+.quiz{max-width:760px;margin:34px auto 0;text-align:left}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+.q .n{font-size:.76rem;color:var(--ouro);font-weight:800;letter-spacing:.12em}
+.q p.e{margin:8px 0 16px;font-size:1.04rem}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op button{padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem}
+.op button:hover:not(:disabled){border-color:var(--ouro)}
+.op button:disabled{cursor:default;opacity:.55}
+.op button.certa{background:rgba(55,201,120,.18);border-color:var(--ok);opacity:1}
+.op button.errada{background:rgba(255,107,107,.16);border-color:var(--no);opacity:1}
+.fb{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.fb b.t{display:block;margin-bottom:4px}
+.fb .art{display:block;color:var(--mut);font-size:.84rem;margin-top:6px}
+#placar{display:none;text-align:center;border-color:var(--ouro)}
+#placar strong{display:block;font-size:1.5rem;margin-bottom:6px}
+#placar p{margin-bottom:18px;color:var(--mut)}
+/* metodo */
+.passos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px;list-style:none;counter-reset:p}
+.passos li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;counter-increment:p}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ouro);color:#15110a;font-weight:800;margin-bottom:12px}
+.passos span{display:block;color:var(--mut);font-size:.9rem;line-height:1.45}
+.tab{width:100%;border-collapse:collapse;margin-top:34px;font-size:.96rem;background:var(--card);border-radius:14px;overflow:hidden}
+.tab th,.tab td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tab th{background:#1d2433;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.tab td.num,.tab th.num{text-align:right;white-space:nowrap}
+.tab tfoot td{font-weight:800;color:var(--ouro2);border:0}
+.comp td:first-child{color:var(--mut);width:50%}
+/* paginas */
+.faixa{display:flex;gap:18px;overflow-x:auto;padding:34px 4px 18px;scroll-snap-type:x mandatory}
+figure{flex:0 0 270px;scroll-snap-align:start}
+dialog img{height:auto;max-width:100%}
+figure img{border-radius:10px;background:var(--papel);width:100%;cursor:zoom-in;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--mut);margin-top:10px}
+dialog{margin:auto;border:0;background:transparent;max-width:min(640px,94vw);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-height:90vh;border-radius:10px;cursor:zoom-out}
+/* bonus */
+.bonus{position:relative;border-color:#5b4a14}
+.etq{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 11px;margin-bottom:12px;background:rgba(55,201,120,.16);color:var(--ok)}
+.etq.dep{background:rgba(242,183,5,.16);color:var(--ouro2)}
+.lista{list-style:none}
+.lista li{padding-left:26px;position:relative;margin:8px 0}
+.lista li::before{content:"✓";position:absolute;left:0;color:var(--ouro);font-weight:800}
+.lista.nao li::before{content:"✕";color:var(--no)}
+/* oferta */
+.oferta{max-width:620px;margin:34px auto 0;background:var(--card);border:2px solid var(--ouro);border-radius:22px;padding:34px;text-align:left;box-shadow:0 30px 80px rgba(242,183,5,.1)}
+.preco{text-align:center;margin:22px 0 18px}
+.preco strong{display:block;font-size:3.6rem;color:var(--ouro2);line-height:1.05;letter-spacing:-.03em}
+.oferta .btn{display:block;width:100%}
+.garantia{display:flex;gap:26px;align-items:center;max-width:820px;margin-inline:auto;background:var(--card);border:1px solid #5b4a14;border-radius:18px;padding:30px}
+.sete{flex:0 0 auto;width:110px;height:110px;border-radius:50%;border:3px solid var(--ouro);display:grid;place-content:center;text-align:center;font-weight:800;color:var(--ouro2);line-height:1.1}
+.sete b{font-size:2.3rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:17px 20px;font-weight:700}
+details p{padding:0 20px 18px;color:var(--mut)}
+.faq{max-width:800px;margin:28px auto 0}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;font-size:.84rem;color:var(--mut)}
+#zap{display:none;position:fixed;right:18px;bottom:18px;z-index:5;background:#25d366;color:#06210f;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:99px;padding:13px 19px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#barra{display:none}
+#depoimentos{display:none}
+@media (max-width:880px){
+ .topo .w,.g3,.g2{grid-template-columns:1fr}
+ .passos{grid-template-columns:1fr 1fr}
+ .leque{height:440px;max-width:420px;margin-inline:auto}
+}
+@media (max-width:640px){
+ body{font-size:16px;padding-bottom:84px}
+ section{padding:54px 0}
+ .topo{padding:34px 0 44px}
+ .acoes .btn{width:100%}
+ .passos{grid-template-columns:1fr}
+ .leque{height:340px}
+ .tab th,.tab td{padding:10px 9px;font-size:.88rem}
+ .garantia{flex-direction:column;text-align:center}
+ .oferta{padding:24px 18px}
+ .selo{display:none}
+ #barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:14px;align-items:center;justify-content:space-between;background:#0e1219;border-top:1px solid var(--line);padding:11px 16px;transform:translateY(110%);transition:transform .25s}
+ #barra.on{transform:none}
+ #barra b{color:var(--ouro2);font-size:1.25rem;display:block;line-height:1.1}
+ #barra .btn{padding:13px 18px;font-size:.94rem}
+ #zap{bottom:90px;right:12px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="aviso">Prévia: o link de pagamento deste produto ainda não foi configurado.</div>
+
+<header><div class="w"><span class="marca">Revisão <em>Estratégica</em> • PC TO</span><span class="selo">Material pré-edital</span></div></header>
+
+<main>
+<section class="topo">
+ <div class="w">
+  <div>
+   <p class="olho">Estatuto da Polícia Civil do Tocantins • Lei 3.461/2019</p>
+   <h1>O Estatuto da <span style="white-space:nowrap">PC-TO</span> mudou. <em>O seu resumo mudou junto?</em></h1>
+   <p class="sub">Estude os 263 artigos com as alterações de 2019, 2021 e 2025: resumo clicável, mini mapas, bizus, questões logo depois de cada bloco e um simulado final de 100 questões no estilo Cebraspe.</p>
+   <div class="acoes">
+    <a class="btn comprar" href="#oferta">Quero o resumo atualizado</a>
+    <a class="btn sec" href="#teste">Testar 3 questões grátis</a>
+   </div>
+   <ul class="provas">
+    <li>164 questões comentadas</li><li>Artigo indicado em cada resposta</li><li>2 bônus na hora</li><li>Garantia de 7 dias</li>
+   </ul>
+  </div>
+  <div class="leque" aria-label="Páginas do material">
+   <img src="previa-mapa.jpg" alt="Página de mini mapa mental do material" width="583" height="827">
+   <img src="previa-bizus.jpg" alt="Página de bizus e pegadinhas do material" width="583" height="827">
+   <img src="previa-capa.jpg" alt="Capa do Resumo Interativo do Estatuto da PC-TO" width="583" height="827">
+  </div>
+ </div>
+</section>
+
+<div class="situacao"><div class="w">Cebraspe contratado em 16/11/2026 • 452 vagas previstas • edital ainda não publicado<small>Situação consultada em 27/11/2026. Confira sempre as publicações oficiais.</small></div></div>
+
+<section>
+ <div class="w">
+  <p class="olho">Atenção ao material antigo</p>
+  <h2>A lei de 2019 que você baixou <em>pode não ser a que vale hoje</em></h2>
+  <p class="sub">O Estatuto foi alterado depois de publicado. Quem estuda por um texto antigo decora regra que já mudou.</p>
+  <div class="grade g3">
+   <div class="card"><span class="ano">Lei 4.653/2025</span><h3>Cargos mudaram</h3><p>Agente de polícia e escrivão de polícia foram extintos. Os ocupantes passaram a oficial investigador de polícia.</p></div>
+   <div class="card"><span class="ano">Lei 3.789/2021</span><h3>Mandato classista</h3><p>A licença para mandato em entidade de classe ganhou novas regras no art. 76.</p></div>
+   <div class="card"><span class="ano">Lei 3.608/2019</span><h3>Disposições finais</h3><p>Os arts. 258 e 259 receberam nova redação.</p></div>
+  </div>
+  <p class="frase">Se o seu resumo ainda apresenta escrivão como um dos cargos atuais da Polícia Civil, ele está desatualizado.</p>
+ </div>
+</section>
+
+<section class="alt centro" id="teste">
+ <div class="w">
+  <p class="olho">Teste antes de comprar</p>
+  <h2>Você acerta estas <em>3 questões do material?</em></h2>
+  <p class="sub">São questões reais do produto, autorais, no formato certo ou errado. Responda e veja o comentário.</p>
+  <div class="quiz">
+   <div class="q" data-g="C"><span class="n">QUESTÃO 1</span>
+    <p class="e">Os cargos de agente de polícia e de escrivão de polícia foram extintos, e seus então ocupantes foram aproveitados no cargo de oficial investigador de polícia, mantidas as classes e referências.</p>
+    <div class="op"><button type="button" data-r="C">CERTO</button><button type="button" data-r="E">ERRADO</button></div>
+    <div class="fb" aria-live="polite"><b class="t"></b>É o que dispõe a Lei 4.653/2025, que também deu nova redação ao art. 2º do Estatuto.<span class="art">Fundamento: Lei 4.653/2025, art. 2º, caput e §1º.</span></div>
+   </div>
+   <div class="q" data-g="E"><span class="n">QUESTÃO 2</span>
+    <p class="e">A posse deve ocorrer no prazo de quinze dias contados da publicação do ato de nomeação, prorrogável por igual período.</p>
+    <div class="op"><button type="button" data-r="C">CERTO</button><button type="button" data-r="E">ERRADO</button></div>
+    <div class="fb" aria-live="polite"><b class="t"></b>O prazo da posse é de 30 dias. Quinze dias é o prazo para o exercício.<span class="art">Fundamento: Lei 3.461/2019, art. 15, §1º.</span></div>
+   </div>
+   <div class="q" data-g="E"><span class="n">QUESTÃO 3</span>
+    <p class="e">O Corregedor-Geral de Polícia pode determinar o afastamento preventivo do servidor por até sessenta dias, prorrogáveis por igual período, com suspensão do pagamento do subsídio.</p>
+    <div class="op"><button type="button" data-r="C">CERTO</button><button type="button" data-r="E">ERRADO</button></div>
+    <div class="fb" aria-live="polite"><b class="t"></b>Os prazos estão certos, mas o afastamento preventivo ocorre sem prejuízo do subsídio.<span class="art">Fundamento: Lei 3.461/2019, art. 122, I.</span></div>
+   </div>
+   <div class="q" id="placar" aria-live="polite"><strong></strong><p></p><a class="btn comprar" href="#oferta">Quero as 164 questões comentadas</a></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="olho">Como funciona</p>
+  <h2>Chega de ler lei seca e <em>não lembrar de nada</em></h2>
+  <p class="sub">Cada um dos 10 módulos segue a mesma sequência. Você lê um bloco, fixa e já descobre o que ainda não aprendeu.</p>
+  <ol class="passos">
+   <li><h3>Resumo</h3><span>Direto ao ponto, citando os artigos.</span></li>
+   <li><h3>Mini mapas</h3><span>O essencial do bloco em uma olhada.</span></li>
+   <li><h3>Bizus</h3><span>As trocas de prazo, autoridade e palavra que derrubam candidato.</span></li>
+   <li><h3>Questões</h3><span>De 6 a 8 por módulo, com comentário em página separada.</span></li>
+   <li><h3>Revisão</h3><span>Folha de pontuação com atalho para o tópico que você errou.</span></li>
+  </ol>
+  <table class="tab comp">
+   <thead><tr><th>Só com a lei seca</th><th>Com o resumo interativo</th></tr></thead>
+   <tbody>
+    <tr><td>Você precisa descobrir sozinho o que mudou</td><td>Texto com as alterações incorporadas e um bônus só sobre as mudanças</td></tr>
+    <tr><td>Não sabe se aprendeu</td><td>Questões comentadas ao fim de cada módulo</td></tr>
+    <tr><td>Prazos parecidos se misturam</td><td>Tabela de prazos e “os que mais se confundem”</td></tr>
+    <tr><td>Procura o artigo rolando a tela</td><td>Sumário, marcadores e botões clicáveis</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="w">
+  <p class="olho">Por dentro do material</p>
+  <h2>Veja as páginas <em>exatamente como são</em></h2>
+  <p class="sub">PDF em formato A5, com letra pensada para leitura em tela pequena. Toque em uma página para ampliar.</p>
+  <div class="faixa" tabindex="0" aria-label="Prévia de páginas, role para o lado">
+   <figure><img src="previa-resumo.jpg" alt="Página de resumo com aviso sobre a mudança de 2025" width="583" height="827" loading="lazy"><figcaption>Resumo com destaque para o que mudou</figcaption></figure>
+   <figure><img src="previa-mapa.jpg" alt="Mini mapa mental sobre prazos de entrada e estágio" width="583" height="827" loading="lazy"><figcaption>Mini mapas dentro do módulo</figcaption></figure>
+   <figure><img src="previa-bizus.jpg" alt="Bizus e pegadinhas sobre o regime disciplinar" width="583" height="827" loading="lazy"><figcaption>Bizus e pegadinhas</figcaption></figure>
+   <figure><img src="previa-questao.jpg" alt="Página de questão certo ou errado" width="583" height="827" loading="lazy"><figcaption>Uma questão por página, sem entregar a resposta</figcaption></figure>
+   <figure><img src="previa-comentario.jpg" alt="Página de comentário com gabarito e artigo" width="583" height="827" loading="lazy"><figcaption>Comentário com gabarito e artigo</figcaption></figure>
+   <figure><img src="previa-prazos.jpg" alt="Tabela com os prazos que mais se confundem" width="583" height="827" loading="lazy"><figcaption>Bônus 2: prazos que mais se confundem</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="olho">Entregáveis</p>
+  <h2>Tudo o que vem no <em>Resumo Interativo</em></h2>
+  <div class="grade g2">
+   <div class="card"><h3>10 módulos completos</h3><ul class="lista"><li>Resumo dos arts. 1º a 263</li><li>Mini mapas mentais e bizus</li><li>64 questões de fixação comentadas</li></ul></div>
+   <div class="card"><h3>Simulado final</h3><ul class="lista"><li>100 questões autorais no estilo Cebraspe</li><li>70 certo ou errado e 30 de múltipla escolha</li><li>Folha de respostas, pontuação “errada anula certa” e diagnóstico por módulo</li></ul></div>
+  </div>
+  <table class="tab">
+   <thead><tr><th>Módulo</th><th>Artigos</th><th class="num">No simulado</th></tr></thead>
+   <tbody>
+    <tr><td>1. Disposições iniciais e concurso</td><td>1º a 10</td><td class="num">8</td></tr>
+    <tr><td>2. Posse, exercício e estágio probatório</td><td>11 a 24</td><td class="num">12</td></tr>
+    <tr><td>3. Remoção, retornos ao cargo e vacância</td><td>25 a 38</td><td class="num">8</td></tr>
+    <tr><td>4. Subsídio, vantagens e auxílios</td><td>39 a 55</td><td class="num">6</td></tr>
+    <tr><td>5. Férias, licenças e direito de petição</td><td>56 a 84</td><td class="num">12</td></tr>
+    <tr><td>6. Deveres e transgressões disciplinares</td><td>85 a 104</td><td class="num">16</td></tr>
+    <tr><td>7. Penalidades e prescrição</td><td>105 a 125</td><td class="num">14</td></tr>
+    <tr><td>8. Regras dos procedimentos e rito sumário</td><td>126 a 174</td><td class="num">8</td></tr>
+    <tr><td>9. Sindicância, processo disciplinar e recursos</td><td>175 a 242</td><td class="num">12</td></tr>
+    <tr><td>10. Garantias e disposições finais</td><td>243 a 263</td><td class="num">4</td></tr>
+   </tbody>
+   <tfoot><tr><td colspan="2">Total do simulado</td><td class="num">100</td></tr></tfoot>
+  </table>
+  <p class="centro" style="margin-top:34px"><a class="btn comprar" href="#oferta">Quero estudar pelos 10 módulos</a></p>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="w">
+  <p class="olho">Incluídos sem custo extra</p>
+  <h2>4 bônus: <em>2 agora e 2 quando sair o edital</em></h2>
+  <div class="grade g2">
+   <div class="card bonus"><span class="etq">Acesso na compra</span><h3>Bônus 1 • O que mudou no Estatuto</h3><p>As alterações de 2019, 2021 e 2025 reunidas, para você não estudar regra revogada. PDF de 8 páginas.</p></div>
+   <div class="card bonus"><span class="etq">Acesso na compra</span><h3>Bônus 2 • Tabela de prazos e números</h3><p>Prazos, idades, percentuais e limites com o artigo, além dos que mais se confundem. PDF de 13 páginas.</p></div>
+   <div class="card bonus"><span class="etq dep">Após o edital</span><h3>Bônus 3 • Atualização pós-edital</h3><p>Ajustes no material conforme o que o edital cobrar do Estatuto. Enviado em até 7 dias após a publicação.</p></div>
+   <div class="card bonus"><span class="etq dep">Após o edital</span><h3>Bônus 4 • Raio-X do edital e cronograma</h3><p>Leitura do edital e plano de estudo até a prova. Enviado em até 7 dias após a publicação.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="grade g2" style="margin-top:0">
+   <div class="card"><h3>É para você se…</h3><ul class="lista"><li>vai disputar o concurso da PC-TO e quer adiantar o Estatuto antes do edital;</li><li>estuda em blocos curtos, no celular, tablet ou computador;</li><li>quer treinar no formato certo ou errado e múltipla escolha;</li><li>quer conferir cada resposta no artigo da lei.</li></ul></div>
+   <div class="card"><h3>Não é para você se…</h3><ul class="lista nao"><li>procura um curso com todas as disciplinas do concurso;</li><li>espera videoaulas;</li><li>quer questões de provas anteriores: as deste material são autorais;</li><li>busca promessa de aprovação. Nenhum material pode garantir isso.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="depoimentos">
+ <div class="w centro">
+  <p class="olho">Quem já está estudando</p>
+  <h2>O que dizem sobre o material</h2>
+  <div class="grade g3" id="lista-depoimentos" style="text-align:left"></div>
+ </div>
+</section>
+
+<section class="alt" id="autor">
+ <div class="w">
+  <p class="olho">Quem está por trás</p>
+  <h2>Do mesmo projeto dos <em>FlashCards Estratégicos PC TO</em></h2>
+  <p class="sub">A Revisão Estratégica é conduzida por Luan, bacharel em Direito e aprovado em concurso policial. A proposta deste material é simples: lei atualizada, estudo ativo e resposta que você consegue conferir.</p>
+  <div class="grade g3">
+   <div class="card"><h3>Conferível</h3><p>Cada comentário aponta o artigo que fundamenta a resposta.</p></div>
+   <div class="card"><h3>Base declarada</h3><p>Lei 3.461/2019 com as Leis 3.608/2019, 3.789/2021 e 4.653/2025.</p></div>
+   <div class="card"><h3>Sem promessa vazia</h3><p>Material pré-edital, apresentado com o que tem e o que ainda depende do edital.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="centro" id="oferta">
+ <div class="w">
+  <p class="olho">Comece antes do edital</p>
+  <h2>Leve o Resumo Interativo <em>com os 4 bônus</em></h2>
+  <div class="oferta">
+   <ul class="lista">
+    <li><b>Resumo Interativo</b> com 10 módulos, mini mapas e bizus</li>
+    <li><b>164 questões comentadas</b>, incluindo o simulado de 100</li>
+    <li><b>Bônus 1:</b> O que mudou no Estatuto</li>
+    <li><b>Bônus 2:</b> Tabela de prazos e números</li>
+    <li><b>Bônus 3:</b> Atualização pós-edital (após a publicação)</li>
+    <li><b>Bônus 4:</b> Raio-X do edital e cronograma (após a publicação)</li>
+   </ul>
+   <div class="preco"><span class="mini">Pagamento único</span><strong>R$ 27,90</strong><span class="mini">Sem mensalidade</span></div>
+   <a class="btn comprar" href="#oferta" data-checkout>Comprar agora</a>
+   <p class="mini centro" style="margin-top:12px">Acesso liberado após a confirmação do pagamento • Garantia de 7 dias</p>
+   <p class="mini centro" id="sem-link" role="status" style="color:var(--ouro2)"></p>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="w">
+  <div class="garantia">
+   <div class="sete"><b>7</b>dias</div>
+   <div><h3>Garantia de 7 dias</h3><p class="sub">Baixe, leia e responda questões. Se decidir que o material não é para você, peça o reembolso em até 7 dias da compra pela plataforma de pagamento e receba o valor de volta.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="w">
+  <h2 class="centro">Perguntas frequentes</h2>
+  <div class="faq">
+   <details><summary>O Estatuto vai cair na prova?</summary><p>O edital ainda não foi publicado, então ninguém pode garantir quais normas serão cobradas. Este é um material pré-edital para quem quer adiantar o estudo da lei que rege a carreira.</p></details>
+   <details><summary>O material está atualizado?</summary><p>Considera a Lei 3.461/2019 com as alterações das Leis 3.608/2019, 3.789/2021 e 4.653/2025, em edição de novembro de 2026.</p></details>
+   <details><summary>As questões são de provas anteriores?</summary><p>Não. São questões autorais, escritas no estilo Cebraspe. O material não tem vínculo com a banca.</p></details>
+   <details><summary>O que acontece quando sair o edital?</summary><p>Quem comprou recebe a atualização e o Raio-X com cronograma em até 7 dias após a publicação, sem pagar nada a mais. Quem comprar depois disso recebe junto com o material.</p></details>
+   <details><summary>Funciona no celular?</summary><p>O material é um PDF e abre no celular, no tablet e no computador. Para usar os botões internos, abra em um leitor de PDF com suporte a links. Não é preciso instalar aplicativo específico.</p></details>
+   <details><summary>Dá para responder dentro do PDF?</summary><p>As questões mostram o comentário em página separada. Para anotar respostas, use papel ou a ferramenta de marcação do seu leitor de PDF.</p></details>
+   <details><summary>Posso imprimir?</summary><p>Pode, para uso próprio. A experiência com botões clicáveis é na tela.</p></details>
+   <details><summary>Como recebo o acesso?</summary><p>Após a confirmação do pagamento, conforme as instruções de entrega enviadas pela plataforma de pagamento.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="centro">
+ <div class="w">
+  <h2>Quando o edital sair, <em>o Estatuto já pode estar estudado</em></h2>
+  <p class="sub" style="margin-bottom:26px">Comece hoje pelo módulo 1 e use o tempo antes do edital a seu favor.</p>
+  <a class="btn comprar" href="#oferta">Quero começar agora • R$ 27,90</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="w">
+ <p>Material independente de apoio aos estudos. Não representa, não é afiliado e não possui vínculo oficial com a Polícia Civil do Tocantins, o Cebraspe ou qualquer órgão público. Não substitui a leitura do edital e das publicações oficiais. Não há garantia de aprovação.</p>
+ <p id="identificacao" style="margin-top:10px"></p>
+ <p style="margin-top:10px">© 2026 • Revisão Estratégica PC TO</p>
+</div></footer>
+
+<a id="zap" target="_blank" rel="noopener">WhatsApp • Dúvidas</a>
+<div id="barra"><div><span class="mini">Pagamento único</span><b>R$ 27,90</b></div><a class="btn comprar" href="#oferta">Quero agora</a></div>
+<dialog id="ampliar"><img alt=""></dialog>
+
+<script>
+/* ===== CONFIGURE AQUI ===== */
+const CONFIG = {
+  checkout: "",                 // link do checkout DESTE produto (ex.: https://pay.cakto.com.br/xxxx)
+  whatsapp: "5563991355558",    // só números; deixe "" para esconder o botão
+  pixelId: "",                  // ID do Pixel da Meta
+  identificacao: "",            // nome ou razão social, CPF/CNPJ, endereço e e-mail
+  depoimentos: []               // só depoimentos reais e autorizados: {texto:"", nome:"", contexto:""}
+};
+/* ========================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+if (CONFIG.pixelId) {
+  !function(f,b,e,v){if(f.fbq)return;const n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];const t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", CONFIG.pixelId); fbq("track", "PageView");
+}
+
+const botao = $("[data-checkout]");
+if (CONFIG.checkout) {
+  const u = new URL(CONFIG.checkout);
+  new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); // mantém UTMs
+  botao.href = u.toString();
+  botao.addEventListener("click", () => window.fbq && fbq("track", "InitiateCheckout", {value: 27.9, currency: "BRL"}));
+} else {
+  $("#aviso").style.display = "block";
+  botao.addEventListener("click", e => { e.preventDefault(); $("#sem-link").textContent = "Link de pagamento ainda não configurado."; });
+}
+
+if (CONFIG.whatsapp) {
+  const z = $("#zap");
+  z.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Olá! Tenho uma dúvida sobre o Resumo Interativo do Estatuto da PC-TO.");
+  z.style.display = "block";
+}
+$("#identificacao").textContent = CONFIG.identificacao;
+
+if (CONFIG.depoimentos.length) {
+  CONFIG.depoimentos.forEach(d => {
+    const c = document.createElement("div"); c.className = "card";
+    [["p", "“" + d.texto + "”"], ["h3", d.nome], ["p", d.contexto || ""]].forEach(([t, v]) => { const el = document.createElement(t); el.textContent = v; c.appendChild(el); });
+    $("#lista-depoimentos").appendChild(c);
+  });
+  $("#depoimentos").style.display = "block";
+}
+
+let respondidas = 0, acertos = 0;
+$$(".q[data-g]").forEach(q => q.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  const ok = b.dataset.r === q.dataset.g;
+  q.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.r === q.dataset.g) x.classList.add("certa"); });
+  if (!ok) b.classList.add("errada");
+  const fb = q.querySelector(".fb");
+  fb.querySelector(".t").textContent = (ok ? "Você acertou. " : "Você errou. ") + "Gabarito: " + (q.dataset.g === "C" ? "CERTO" : "ERRADO");
+  fb.style.display = "block";
+  acertos += ok; respondidas++;
+  if (respondidas === 3) {
+    const p = $("#placar");
+    p.querySelector("strong").textContent = "Você acertou " + acertos + " de 3";
+    p.querySelector("p").textContent = acertos === 3
+      ? "Ótimo começo. O simulado mostra se esse resultado se mantém nos 10 módulos."
+      : "Esses detalhes são justamente o que o material treina, módulo por módulo.";
+    p.style.display = "block";
+  }
+})));
+
+const dlg = $("#ampliar"), grande = dlg.querySelector("img");
+$$("figure img").forEach(i => { i.tabIndex = 0; const abrir = () => { grande.src = i.src; grande.alt = i.alt; dlg.showModal(); };
+  i.addEventListener("click", abrir); i.addEventListener("keydown", e => e.key === "Enter" && abrir()); });
+dlg.addEventListener("click", () => dlg.close());
+
+/* barra fixa no celular: aparece depois do topo e some na oferta */
+let passou = false, naOferta = false;
+const barra = () => $("#barra").classList.toggle("on", passou && !naOferta);
+new IntersectionObserver(([e]) => { passou = !e.isIntersecting && e.boundingClientRect.top < 0; barra(); }).observe($(".topo"));
+new IntersectionObserver(([e]) => { naOferta = e.isIntersecting; barra(); }).observe($(".oferta"));
+</script>
+</body>
+</html>
