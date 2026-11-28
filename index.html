@@ -146,7 +146,8 @@ dialog img{max-height:90vh;max-width:100%;cursor:zoom-out}
 .etq.dep{background:transparent;color:var(--cobre-texto);border:1px solid var(--cobre)}
 
 /* depoimentos e autor */
-#depoimentos{display:none}
+.prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,340px));justify-content:center;gap:44px;margin-top:44px}
+.prints figcaption{text-align:left}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:42px}
 .tres .card,.tres>div{border-top:1px solid var(--linha);padding-top:18px}
 .tres p{color:var(--cinza)}
@@ -410,10 +411,13 @@ src="https://www.facebook.com/tr?id=2107290579922340&ev=PageView&noscript=1"></n
  </div>
 </section>
 
-<section id="depoimentos">
+<section id="depoimentos" class="centro">
  <div class="w">
-  <h2>O que dizem sobre o material</h2>
-  <div class="tres" id="lista-depoimentos"></div>
+  <h2>Quem já estudou com os nossos FlashCards</h2>
+  <p class="sub">Conversa recebida no WhatsApp sobre os FlashCards PC-TO, outro material do mesmo autor. Nome e foto foram retirados.</p>
+  <div class="prints">
+  <figure><img src="depoimento-1.jpg" alt="Conversa no WhatsApp: aluna envia foto dos baralhos abertos no computador e escreve: Deu certo, graças a Deus, obrigada. Ótimo material, parabéns." width="739" height="1246" loading="lazy"><figcaption>“Ótimo material, parabéns.” Aluna dos FlashCards PC-TO.</figcaption></figure>
+  </div>
  </div>
 </section>
 
@@ -499,8 +503,7 @@ src="https://www.facebook.com/tr?id=2107290579922340&ev=PageView&noscript=1"></n
 const CONFIG = {
   checkout: "https://pay.cakto.com.br/36ybafp_1381948", // link do checkout DESTE produto (ex.: https://pay.cakto.com.br/xxxx)
   whatsapp: "5563991355558",    // só números; deixe "" para esconder o botão
-  identificacao: "",            // nome ou razão social, CPF/CNPJ, endereço e e-mail
-  depoimentos: []               // só depoimentos reais e autorizados: {texto:"", nome:"", contexto:""}
+  identificacao: ""            // nome ou razão social, CPF/CNPJ, endereço e e-mail
 };
 /* ========================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -521,15 +524,6 @@ if (CONFIG.whatsapp) {
   z.style.display = "flex";
 }
 $("#identificacao").textContent = CONFIG.identificacao;
-
-if (CONFIG.depoimentos.length) {
-  CONFIG.depoimentos.forEach(d => {
-    const c = document.createElement("div"); c.className = "card";
-    [["p", "“" + d.texto + "”"], ["h3", d.nome], ["p", d.contexto || ""]].forEach(([t, v]) => { const el = document.createElement(t); el.textContent = v; c.appendChild(el); });
-    $("#lista-depoimentos").appendChild(c);
-  });
-  $("#depoimentos").style.display = "block";
-}
 
 let respondidas = 0, acertos = 0;
 $$(".q[data-g]").forEach(q => q.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
